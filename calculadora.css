@@ -1,0 +1,191 @@
+@import url('https://fonts.googleapis.com/css2?family=Share+Tech+Mono&display=swap');
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Share Tech Mono', 'Courier New', Consolas, monospace;
+  background-color: #000000;
+  background-image:
+    repeating-linear-gradient(
+      0deg,
+      rgba(0, 255, 65, 0.04) 0px,
+      rgba(0, 255, 65, 0.04) 1px,
+      transparent 1px,
+      transparent 3px
+    ),
+    radial-gradient(circle at center, #031a09 0%, #000000 75%);
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.calculadora-container {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  align-items: center;
+}
+
+.titulo {
+  color: #00ff41;
+  font-family: 'Share Tech Mono', 'Courier New', Consolas, monospace;
+  font-size: 32px;
+  letter-spacing: 4px;
+  text-align: center;
+  text-shadow:
+    0 0 8px rgba(0, 255, 65, 0.8),
+    0 0 20px rgba(0, 255, 65, 0.35);
+}
+
+.calculadora {
+  background: #050f08;
+  border: 1px solid #00ff41;
+  border-radius: 20px;
+  padding: 20px;
+  box-shadow:
+    0 0 25px rgba(0, 255, 65, 0.25),
+    inset 0 0 15px rgba(0, 255, 65, 0.08);
+  width: 300px;
+  max-width: 300px;
+  min-width: 0;
+}
+
+.display {
+  background: #010803;
+  border: 1px solid #008f11;
+  border-radius: 10px;
+  padding: 20px;
+  margin-bottom: 20px;
+  text-align: right;
+  min-height: 80px;
+  overflow: hidden;
+  box-shadow: inset 0 0 14px rgba(0, 255, 65, 0.18);
+}
+
+.operacion-anterior {
+  color: #008f11;
+  font-family: 'Share Tech Mono', 'Courier New', Consolas, monospace;
+  font-size: 14px;
+  letter-spacing: 1px;
+  min-height: 20px;
+  white-space: nowrap;
+  overflow-x: auto;
+  overflow-y: hidden;
+  scrollbar-width: thin;
+  scrollbar-color: #008f11 transparent;
+}
+
+.operacion-actual {
+  color: #00ff41;
+  font-family: 'Share Tech Mono', 'Courier New', Consolas, monospace;
+  font-size: 30px;
+  font-weight: bold;
+  letter-spacing: 2px;
+  text-shadow: 0 0 8px rgba(0, 255, 65, 0.75);
+  min-height: 40px;
+  white-space: nowrap;
+  overflow-x: auto;
+  overflow-y: hidden;
+  scrollbar-width: thin;
+  scrollbar-color: #008f11 transparent;
+}
+
+.operacion-anterior::-webkit-scrollbar,
+.operacion-actual::-webkit-scrollbar {
+  height: 4px;
+}
+
+.operacion-anterior::-webkit-scrollbar-track,
+.operacion-actual::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.operacion-anterior::-webkit-scrollbar-thumb,
+.operacion-actual::-webkit-scrollbar-thumb {
+  background: #008f11;
+  border-radius: 4px;
+}
+
+.botones {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 10px;
+}
+
+.btn {
+  font-family: 'Share Tech Mono', 'Courier New', Consolas, monospace;
+  border-radius: 10px;
+  font-size: 20px;
+  font-weight: bold;
+  padding: 18px 0;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 0 14px rgba(0, 255, 65, 0.45);
+}
+
+.btn:active {
+  transform: translateY(0);
+}
+
+.btn-numero {
+  background: #071a0d;
+  color: #00ff41;
+  border: 1px solid #008f11;
+  text-shadow: 0 0 6px rgba(0, 255, 65, 0.5);
+}
+
+.btn-numero:hover {
+  background: #0d2e17;
+  border-color: #00ff41;
+}
+
+.btn-operador {
+  background: #0d2e17;
+  color: #b8ffcb;
+  border: 1px solid #00cc33;
+  text-shadow: 0 0 6px rgba(0, 255, 65, 0.6);
+}
+
+.btn-operador:hover {
+  background: #144724;
+  border-color: #00ff41;
+  color: #ffffff;
+}
+
+.btn-funcion {
+  background: #030c06;
+  color: #00cc33;
+  border: 1px solid #005c0b;
+}
+
+.btn-funcion:hover {
+  background: #0a2412;
+  color: #00ff41;
+  border-color: #00ff41;
+}
+
+.btn-igual {
+  background: #00ff41;
+  color: #020a04;
+  border: 1px solid #00ff41;
+  grid-row: span 2;
+  box-shadow: 0 0 12px rgba(0, 255, 65, 0.45);
+}
+
+.btn-igual:hover {
+  background: #39ff6a;
+  box-shadow: 0 0 20px rgba(0, 255, 65, 0.75);
+}
+
+.btn-cero {
+  grid-column: span 2;
+}
